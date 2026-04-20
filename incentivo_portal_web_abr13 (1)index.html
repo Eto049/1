@@ -1,0 +1,990 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Incentivo Comercial - Portal Web 2.0</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Montserrat:wght@400;600;700;900&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: #0a0a0f;
+    font-family: 'Montserrat', sans-serif;
+    color: #fff;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+  }
+
+  .email-wrapper {
+    max-width: 680px;
+    width: 100%;
+    margin: 0 auto;
+  }
+
+  .header {
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+    border-radius: 16px 16px 0 0;
+    padding: 40px 40px 30px;
+    position: relative;
+    overflow: hidden;
+    border-bottom: 3px solid #e63946;
+  }
+
+  .header::before {
+    content: '';
+    position: absolute;
+    top: -60px; right: -60px;
+    width: 200px; height: 200px;
+    background: radial-gradient(circle, rgba(230,57,70,0.3) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+
+  .header::after {
+    content: '';
+    position: absolute;
+    bottom: -40px; left: -40px;
+    width: 150px; height: 150px;
+    background: radial-gradient(circle, rgba(66,133,244,0.2) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+
+  .logo-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 24px;
+    position: relative; z-index: 1;
+  }
+
+  .brand {
+    font-family: 'Bebas Neue', cursive;
+    font-size: 28px;
+    letter-spacing: 4px;
+    color: #fff;
+  }
+
+  .brand span { color: #e63946; }
+
+  .date-badge {
+    background: rgba(230,57,70,0.15);
+    border: 1px solid rgba(230,57,70,0.4);
+    border-radius: 20px;
+    padding: 6px 16px;
+    font-size: 11px;
+    font-weight: 600;
+    color: #ff6b6b;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+
+  .header-title { position: relative; z-index: 1; }
+
+  .pre-title {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: #4cc9f0;
+    margin-bottom: 8px;
+  }
+
+  .main-title {
+    font-family: 'Bebas Neue', cursive;
+    font-size: 52px;
+    line-height: 1;
+    letter-spacing: 2px;
+    color: #fff;
+  }
+
+  .main-title span { color: #e63946; }
+
+  .subtitle {
+    font-size: 13px;
+    color: rgba(255,255,255,0.6);
+    margin-top: 10px;
+    font-weight: 500;
+    letter-spacing: 1px;
+  }
+
+  .body {
+    background: #111118;
+    padding: 0 40px;
+  }
+
+  .rule-box {
+    background: linear-gradient(135deg, rgba(230,57,70,0.1) 0%, rgba(230,57,70,0.05) 100%);
+    border: 1px solid rgba(230,57,70,0.3);
+    border-left: 4px solid #e63946;
+    border-radius: 12px;
+    padding: 24px 28px;
+    margin: 32px 0;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+  }
+
+  .rule-number {
+    background: #e63946;
+    color: #fff;
+    font-family: 'Bebas Neue', cursive;
+    font-size: 32px;
+    width: 52px; height: 52px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .rule-text {
+    font-size: 14px;
+    color: rgba(255,255,255,0.8);
+    line-height: 1.6;
+  }
+
+  .rule-text strong { color: #fff; font-weight: 700; }
+
+  .rule-prize {
+    margin-top: 6px;
+    font-family: 'Bebas Neue', cursive;
+    font-size: 28px;
+    color: #ffd60a;
+    letter-spacing: 2px;
+  }
+
+  .stats-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin: 8px 0 32px;
+  }
+
+  .stat-card {
+    background: #1a1a27;
+    border: 1px solid rgba(255,255,255,0.07);
+    border-radius: 12px;
+    padding: 20px;
+    text-align: center;
+  }
+
+  .stat-number {
+    font-family: 'Bebas Neue', cursive;
+    font-size: 42px;
+    line-height: 1;
+    color: #fff;
+  }
+
+  .stat-number.accent { color: #ffd60a; }
+  .stat-number.blue { color: #4cc9f0; }
+
+  .stat-label {
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: rgba(255,255,255,0.4);
+    margin-top: 6px;
+  }
+
+  .section-title {
+    font-family: 'Bebas Neue', cursive;
+    font-size: 22px;
+    letter-spacing: 3px;
+    color: rgba(255,255,255,0.9);
+    margin-bottom: 16px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .section-title::before {
+    content: '';
+    width: 4px; height: 20px;
+    background: #e63946;
+    border-radius: 2px;
+  }
+
+  .ranking-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 32px;
+  }
+
+  .ranking-table thead tr { background: rgba(255,255,255,0.03); }
+
+  .ranking-table th {
+    font-size: 9px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: rgba(255,255,255,0.35);
+    padding: 10px 12px;
+    text-align: left;
+  }
+
+  .ranking-table th:last-child { text-align: right; }
+
+  .ranking-table tbody tr {
+    border-bottom: 1px solid rgba(255,255,255,0.04);
+  }
+
+  .ranking-table td {
+    padding: 11px 12px;
+    font-size: 12.5px;
+    color: rgba(255,255,255,0.75);
+    font-weight: 500;
+  }
+
+  .ranking-table td:last-child { text-align: right; }
+
+  .rank {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 26px; height: 26px;
+    border-radius: 6px;
+    font-family: 'Bebas Neue', cursive;
+    font-size: 16px;
+    margin-right: 4px;
+  }
+
+  .rank-1 { background: linear-gradient(135deg, #ffd700, #ff8c00); color: #000; }
+  .rank-2 { background: linear-gradient(135deg, #c0c0c0, #888); color: #000; }
+  .rank-3 { background: linear-gradient(135deg, #cd7f32, #8b4513); color: #fff; }
+  .rank-other { background: rgba(255,255,255,0.07); color: rgba(255,255,255,0.4); }
+
+  .progress-col { width: 100px; }
+
+  .progress-bar-bg {
+    background: rgba(255,255,255,0.06);
+    border-radius: 4px;
+    height: 6px;
+    overflow: hidden;
+  }
+
+  .progress-bar-fill {
+    height: 100%;
+    border-radius: 4px;
+    background: linear-gradient(90deg, #e63946, #ff6b6b);
+  }
+
+  .progress-bar-fill.gold { background: linear-gradient(90deg, #ffd700, #ff8c00); }
+  .progress-bar-fill.over { background: linear-gradient(90deg, #00c896, #00f5a0); }
+
+  .clients-count {
+    font-family: 'Bebas Neue', cursive;
+    font-size: 20px;
+    color: #fff;
+    display: block;
+  }
+
+  .no-meta { opacity: 0.45; font-style: italic; }
+
+  .pending-label {
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: rgba(255,100,100,0.5);
+    padding: 14px 12px 4px;
+  }
+
+  .objective-bar {
+    background: linear-gradient(135deg, #1a2744, #162040);
+    border: 1px solid rgba(76,201,240,0.2);
+    border-radius: 12px;
+    padding: 24px 28px;
+    margin-bottom: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+  }
+
+  .obj-label {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: #4cc9f0;
+    margin-bottom: 4px;
+  }
+
+  .obj-value {
+    font-family: 'Bebas Neue', cursive;
+    font-size: 36px;
+    color: #fff;
+    letter-spacing: 1px;
+  }
+
+  .obj-subtext {
+    font-size: 11px;
+    color: rgba(255,255,255,0.45);
+    margin-top: 2px;
+  }
+
+  .obj-divider {
+    width: 1px;
+    height: 60px;
+    background: rgba(255,255,255,0.1);
+  }
+
+  .footer {
+    background: #0d0d14;
+    border-radius: 0 0 16px 16px;
+    padding: 28px 40px;
+    border-top: 1px solid rgba(255,255,255,0.06);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .footer-brand {
+    font-family: 'Bebas Neue', cursive;
+    font-size: 20px;
+    letter-spacing: 3px;
+    color: rgba(255,255,255,0.5);
+  }
+
+  .footer-brand span { color: #e63946; }
+
+  .footer-validity {
+    font-size: 10px;
+    color: rgba(255,255,255,0.3);
+    text-align: right;
+    line-height: 1.6;
+  }
+
+  .footer-validity strong { color: rgba(255,255,255,0.6); }
+</style>
+</head>
+<body>
+<div class="email-wrapper">
+
+  <!-- HEADER -->
+  <div class="header">
+    <div class="logo-row">
+      <div class="brand">SWISS<span>CLUB</span></div>
+      <div class="date-badge">⚡ Extendido hasta finales de Abril 2026</div>
+    </div>
+    <div class="header-title">
+      <div class="pre-title">Estado del Incentivo Comercial</div>
+      <div class="main-title">PORTAL <span>WEB</span> 2.0</div>
+      <div class="subtitle">Corte informativo · 25 de marzo – 13 de abril de 2026</div>
+    </div>
+  </div>
+
+  <!-- BODY -->
+  <div class="body">
+
+    <!-- RULE BOX -->
+    <div class="rule-box">
+      <div class="rule-number">1</div>
+      <div class="rule-text">
+        <strong>Por cada cliente nuevo que se autentique y realice algún pedido</strong>
+        <div class="rule-prize">🏆 GANA $5.000</div>
+      </div>
+    </div>
+
+    <!-- STATS -->
+    <div class="stats-row">
+      <div class="stat-card">
+        <div class="stat-number accent">228</div>
+        <div class="stat-label">Clientes Totales</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number">31</div>
+        <div class="stat-label">Asesores Activos</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number blue">20</div>
+        <div class="stat-label">Meta por Asesor</div>
+      </div>
+    </div>
+
+    <!-- RANKING -->
+    <div class="section-title">Ranking de Asesores</div>
+    <p style="font-size:11px; color:rgba(255,255,255,0.4); margin-bottom:14px; margin-top:-8px; font-style:italic;">
+      📊 Datos correspondientes al periodo <strong style="color:rgba(255,255,255,0.6)">25 de marzo – 13 de abril de 2026</strong>
+    </p>
+
+    <table class="ranking-table">
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Asesor</th>
+          <th style="text-align:center">Clientes</th>
+          <th>Avance</th>
+        </tr>
+      </thead>
+      <tbody>
+
+        <tr>
+          <td><span class="rank rank-1">1</span></td>
+          <td>Felizzola Figueroa Franklin Samir</td>
+          <td style="text-align:center"><span class="clients-count" style="color:#00f5a0">32</span></td>
+          <td class="progress-col">
+            <div class="progress-bar-bg"><div class="progress-bar-fill over" style="width:100%"></div></div>
+          </td>
+        </tr>
+        <tr>
+          <td><span class="rank rank-2">2</span></td>
+          <td>Sanchez Chala Harol Jeanpiere</td>
+          <td style="text-align:center"><span class="clients-count" style="color:#00f5a0">23</span></td>
+          <td class="progress-col">
+            <div class="progress-bar-bg"><div class="progress-bar-fill over" style="width:100%"></div></div>
+          </td>
+        </tr>
+        <tr>
+          <td><span class="rank rank-3">3</span></td>
+          <td>Salgado Gaviria Angie Paola</td>
+          <td style="text-align:center"><span class="clients-count" style="color:#ffd60a">20</span></td>
+          <td class="progress-col">
+            <div class="progress-bar-bg"><div class="progress-bar-fill gold" style="width:100%"></div></div>
+          </td>
+        </tr>
+        <tr>
+          <td><span class="rank rank-other">4</span></td>
+          <td>Ospina Valenzuela Javier</td>
+          <td style="text-align:center"><span class="clients-count">17</span></td>
+          <td class="progress-col">
+            <div class="progress-bar-bg"><div class="progress-bar-fill" style="width:85%"></div></div>
+          </td>
+        </tr>
+        <tr>
+          <td><span class="rank rank-other">4</span></td>
+          <td>Sanchez Peña Cesar Augusto</td>
+          <td style="text-align:center"><span class="clients-count">17</span></td>
+          <td class="progress-col">
+            <div class="progress-bar-bg"><div class="progress-bar-fill" style="width:85%"></div></div>
+          </td>
+        </tr>
+        <tr>
+          <td><span class="rank rank-other">6</span></td>
+          <td>Granados Murcia Cristian Giovanny</td>
+          <td style="text-align:center"><span class="clients-count">15</span></td>
+          <td class="progress-col">
+            <div class="progress-bar-bg"><div class="progress-bar-fill" style="width:75%"></div></div>
+          </td>
+        </tr>
+        <tr>
+          <td><span class="rank rank-other">7</span></td>
+          <td>Parra Vargas Javier Iovani</td>
+          <td style="text-align:center"><span class="clients-count">12</span></td>
+          <td class="progress-col">
+            <div class="progress-bar-bg"><div class="progress-bar-fill" style="width:60%"></div></div>
+          </td>
+        </tr>
+        <tr>
+          <td><span class="rank rank-other">8</span></td>
+          <td>Vargas Quintero Rosalba</td>
+          <td style="text-align:center"><span class="clients-count">11</span></td>
+          <td class="progress-col">
+            <div class="progress-bar-bg"><div class="progress-bar-fill" style="width:55%"></div></div>
+          </td>
+        </tr>
+        <tr>
+          <td><span class="rank rank-other">9</span></td>
+          <td>Saavedra Naranjo Angela Maria</td>
+          <td style="text-align:center"><span class="clients-count">10</span></td>
+          <td class="progress-col">
+            <div class="progress-bar-bg"><div class="progress-bar-fill" style="width:50%"></div></div>
+          </td>
+        </tr>
+        <tr>
+          <td><span class="rank rank-other">9</span></td>
+          <td>Sanchez Uribe Andrea Carolina</td>
+          <td style="text-align:center"><span class="clients-count">10</span></td>
+          <td class="progress-col">
+            <div class="progress-bar-bg"><div class="progress-bar-fill" style="width:50%"></div></div>
+          </td>
+        </tr>
+        <tr>
+          <td><span class="rank rank-other">11</span></td>
+          <td>Gonzalez Cruz Karen Helena</td>
+          <td style="text-align:center"><span class="clients-count">8</span></td>
+          <td class="progress-col">
+            <div class="progress-bar-bg"><div class="progress-bar-fill" style="width:40%"></div></div>
+          </td>
+        </tr>
+        <tr>
+          <td><span class="rank rank-other">12</span></td>
+          <td>Caicedo Pulido Cesar Alexander</td>
+          <td style="text-align:center"><span class="clients-count">7</span></td>
+          <td class="progress-col">
+            <div class="progress-bar-bg"><div class="progress-bar-fill" style="width:35%"></div></div>
+          </td>
+        </tr>
+        <tr>
+          <td><span class="rank rank-other">12</span></td>
+          <td>Ramirez Chavez Yineth Carolina</td>
+          <td style="text-align:center"><span class="clients-count">7</span></td>
+          <td class="progress-col">
+            <div class="progress-bar-bg"><div class="progress-bar-fill" style="width:35%"></div></div>
+          </td>
+        </tr>
+        <tr>
+          <td><span class="rank rank-other">14</span></td>
+          <td>Prieto Alvarez Yuly Andrea</td>
+          <td style="text-align:center"><span class="clients-count">6</span></td>
+          <td class="progress-col">
+            <div class="progress-bar-bg"><div class="progress-bar-fill" style="width:30%"></div></div>
+          </td>
+        </tr>
+        <tr>
+          <td><span class="rank rank-other">14</span></td>
+          <td>Rodriguez Rodriguez Claudia Patricia</td>
+          <td style="text-align:center"><span class="clients-count">6</span></td>
+          <td class="progress-col">
+            <div class="progress-bar-bg"><div class="progress-bar-fill" style="width:30%"></div></div>
+          </td>
+        </tr>
+        <tr>
+          <td><span class="rank rank-other">14</span></td>
+          <td>Mayorga Leon David Fernando</td>
+          <td style="text-align:center"><span class="clients-count">6</span></td>
+          <td class="progress-col">
+            <div class="progress-bar-bg"><div class="progress-bar-fill" style="width:30%"></div></div>
+          </td>
+        </tr>
+        <tr>
+          <td><span class="rank rank-other">17</span></td>
+          <td>Bonilla Lozano Daniel</td>
+          <td style="text-align:center"><span class="clients-count">5</span></td>
+          <td class="progress-col">
+            <div class="progress-bar-bg"><div class="progress-bar-fill" style="width:25%"></div></div>
+          </td>
+        </tr>
+        <tr>
+          <td><span class="rank rank-other">18</span></td>
+          <td>Mariño Kelly Johanna</td>
+          <td style="text-align:center"><span class="clients-count">4</span></td>
+          <td class="progress-col">
+            <div class="progress-bar-bg"><div class="progress-bar-fill" style="width:20%"></div></div>
+          </td>
+        </tr>
+        <tr>
+          <td><span class="rank rank-other">18</span></td>
+          <td>Echeverry Uribe Deivit Lenin</td>
+          <td style="text-align:center"><span class="clients-count">4</span></td>
+          <td class="progress-col">
+            <div class="progress-bar-bg"><div class="progress-bar-fill" style="width:20%"></div></div>
+          </td>
+        </tr>
+        <tr>
+          <td><span class="rank rank-other">18</span></td>
+          <td>Collazos Ballen Joaquin</td>
+          <td style="text-align:center"><span class="clients-count">4</span></td>
+          <td class="progress-col">
+            <div class="progress-bar-bg"><div class="progress-bar-fill" style="width:20%"></div></div>
+          </td>
+        </tr>
+        <tr>
+          <td><span class="rank rank-other">18</span></td>
+          <td>Higuera Bolivar Lady Diahann</td>
+          <td style="text-align:center"><span class="clients-count">4</span></td>
+          <td class="progress-col">
+            <div class="progress-bar-bg"><div class="progress-bar-fill" style="width:20%"></div></div>
+          </td>
+        </tr>
+        <tr>
+          <td><span class="rank rank-other">22</span></td>
+          <td>Fandiño Rojas Viviana</td>
+          <td style="text-align:center"><span class="clients-count">3</span></td>
+          <td class="progress-col">
+            <div class="progress-bar-bg"><div class="progress-bar-fill" style="width:15%"></div></div>
+          </td>
+        </tr>
+        <tr>
+          <td><span class="rank rank-other">22</span></td>
+          <td>Campos Pisso Johan Andres</td>
+          <td style="text-align:center"><span class="clients-count">3</span></td>
+          <td class="progress-col">
+            <div class="progress-bar-bg"><div class="progress-bar-fill" style="width:15%"></div></div>
+          </td>
+        </tr>
+        <tr>
+          <td><span class="rank rank-other">24</span></td>
+          <td>Garcia Forigua Nestor Fabian</td>
+          <td style="text-align:center"><span class="clients-count">2</span></td>
+          <td class="progress-col">
+            <div class="progress-bar-bg"><div class="progress-bar-fill" style="width:10%"></div></div>
+          </td>
+        </tr>
+        <tr>
+          <td><span class="rank rank-other">24</span></td>
+          <td>Calderon Quiñonez Arvey Ricardo</td>
+          <td style="text-align:center"><span class="clients-count">2</span></td>
+          <td class="progress-col">
+            <div class="progress-bar-bg"><div class="progress-bar-fill" style="width:10%"></div></div>
+          </td>
+        </tr>
+        <tr>
+          <td><span class="rank rank-other">24</span></td>
+          <td>Duarte Gayon Carlos Mauricio</td>
+          <td style="text-align:center"><span class="clients-count">2</span></td>
+          <td class="progress-col">
+            <div class="progress-bar-bg"><div class="progress-bar-fill" style="width:10%"></div></div>
+          </td>
+        </tr>
+        <tr>
+          <td><span class="rank rank-other">27</span></td>
+          <td>Espitia Rodriguez Edwin Robert</td>
+          <td style="text-align:center"><span class="clients-count">1</span></td>
+          <td class="progress-col">
+            <div class="progress-bar-bg"><div class="progress-bar-fill" style="width:5%"></div></div>
+          </td>
+        </tr>
+        <tr>
+          <td><span class="rank rank-other">27</span></td>
+          <td>Tunarosa Guerrero William</td>
+          <td style="text-align:center"><span class="clients-count">1</span></td>
+          <td class="progress-col">
+            <div class="progress-bar-bg"><div class="progress-bar-fill" style="width:5%"></div></div>
+          </td>
+        </tr>
+        <tr>
+          <td><span class="rank rank-other">27</span></td>
+          <td>Gonzalez Gonzalez Maria Fernanda</td>
+          <td style="text-align:center"><span class="clients-count">1</span></td>
+          <td class="progress-col">
+            <div class="progress-bar-bg"><div class="progress-bar-fill" style="width:5%"></div></div>
+          </td>
+        </tr>
+        <tr>
+          <td><span class="rank rank-other">27</span></td>
+          <td>Cuellar Lotta Nubia Gineth</td>
+          <td style="text-align:center"><span class="clients-count">1</span></td>
+          <td class="progress-col">
+            <div class="progress-bar-bg"><div class="progress-bar-fill" style="width:5%"></div></div>
+          </td>
+        </tr>
+        <tr>
+          <td><span class="rank rank-other">27</span></td>
+          <td>Gaviria Hernandez Ana Milena</td>
+          <td style="text-align:center"><span class="clients-count">1</span></td>
+          <td class="progress-col">
+            <div class="progress-bar-bg"><div class="progress-bar-fill" style="width:5%"></div></div>
+          </td>
+        </tr>
+
+        <!-- SIN ACTIVIDAD -->
+        <tr>
+          <td colspan="4" class="pending-label">⚠ Sin actividad registrada</td>
+        </tr>
+        <tr class="no-meta">
+          <td><span class="rank rank-other">—</span></td>
+          <td>Achury Tavera Miguel Angel</td>
+          <td style="text-align:center"><span class="clients-count" style="color:rgba(255,255,255,0.25)">0</span></td>
+          <td class="progress-col"><div class="progress-bar-bg"><div class="progress-bar-fill" style="width:0%"></div></div></td>
+        </tr>
+        <tr class="no-meta">
+          <td><span class="rank rank-other">—</span></td>
+          <td>Alarcon Escamilla Jherick Fernando</td>
+          <td style="text-align:center"><span class="clients-count" style="color:rgba(255,255,255,0.25)">0</span></td>
+          <td class="progress-col"><div class="progress-bar-bg"><div class="progress-bar-fill" style="width:0%"></div></div></td>
+        </tr>
+        <tr class="no-meta">
+          <td><span class="rank rank-other">—</span></td>
+          <td>Amaya Jose Alirio</td>
+          <td style="text-align:center"><span class="clients-count" style="color:rgba(255,255,255,0.25)">0</span></td>
+          <td class="progress-col"><div class="progress-bar-bg"><div class="progress-bar-fill" style="width:0%"></div></div></td>
+        </tr>
+        <tr class="no-meta">
+          <td><span class="rank rank-other">—</span></td>
+          <td>Argumedo Quintero Lisbeth Diveanna</td>
+          <td style="text-align:center"><span class="clients-count" style="color:rgba(255,255,255,0.25)">0</span></td>
+          <td class="progress-col"><div class="progress-bar-bg"><div class="progress-bar-fill" style="width:0%"></div></div></td>
+        </tr>
+        <tr class="no-meta">
+          <td><span class="rank rank-other">—</span></td>
+          <td>Bernal Niño Jhoan Sebastian</td>
+          <td style="text-align:center"><span class="clients-count" style="color:rgba(255,255,255,0.25)">0</span></td>
+          <td class="progress-col"><div class="progress-bar-bg"><div class="progress-bar-fill" style="width:0%"></div></div></td>
+        </tr>
+        <tr class="no-meta">
+          <td><span class="rank rank-other">—</span></td>
+          <td>Blanco Avila Ricardo</td>
+          <td style="text-align:center"><span class="clients-count" style="color:rgba(255,255,255,0.25)">0</span></td>
+          <td class="progress-col"><div class="progress-bar-bg"><div class="progress-bar-fill" style="width:0%"></div></div></td>
+        </tr>
+        <tr class="no-meta">
+          <td><span class="rank rank-other">—</span></td>
+          <td>Bolaños Valbuena Sandra Ximena</td>
+          <td style="text-align:center"><span class="clients-count" style="color:rgba(255,255,255,0.25)">0</span></td>
+          <td class="progress-col"><div class="progress-bar-bg"><div class="progress-bar-fill" style="width:0%"></div></div></td>
+        </tr>
+        <tr class="no-meta">
+          <td><span class="rank rank-other">—</span></td>
+          <td>Bulla Avellaneda Sebastian Camilo</td>
+          <td style="text-align:center"><span class="clients-count" style="color:rgba(255,255,255,0.25)">0</span></td>
+          <td class="progress-col"><div class="progress-bar-bg"><div class="progress-bar-fill" style="width:0%"></div></div></td>
+        </tr>
+        <tr class="no-meta">
+          <td><span class="rank rank-other">—</span></td>
+          <td>Cala Suarez Bibiana Graciela</td>
+          <td style="text-align:center"><span class="clients-count" style="color:rgba(255,255,255,0.25)">0</span></td>
+          <td class="progress-col"><div class="progress-bar-bg"><div class="progress-bar-fill" style="width:0%"></div></div></td>
+        </tr>
+        <tr class="no-meta">
+          <td><span class="rank rank-other">—</span></td>
+          <td>Casallas Orjuela Jose David</td>
+          <td style="text-align:center"><span class="clients-count" style="color:rgba(255,255,255,0.25)">0</span></td>
+          <td class="progress-col"><div class="progress-bar-bg"><div class="progress-bar-fill" style="width:0%"></div></div></td>
+        </tr>
+        <tr class="no-meta">
+          <td><span class="rank rank-other">—</span></td>
+          <td>Clientes Directos Swisslub</td>
+          <td style="text-align:center"><span class="clients-count" style="color:rgba(255,255,255,0.25)">0</span></td>
+          <td class="progress-col"><div class="progress-bar-bg"><div class="progress-bar-fill" style="width:0%"></div></div></td>
+        </tr>
+        <tr class="no-meta">
+          <td><span class="rank rank-other">—</span></td>
+          <td>Collazos Peña Adriana</td>
+          <td style="text-align:center"><span class="clients-count" style="color:rgba(255,255,255,0.25)">0</span></td>
+          <td class="progress-col"><div class="progress-bar-bg"><div class="progress-bar-fill" style="width:0%"></div></div></td>
+        </tr>
+        <tr class="no-meta">
+          <td><span class="rank rank-other">—</span></td>
+          <td>Correa Muñoz Paola Andrea</td>
+          <td style="text-align:center"><span class="clients-count" style="color:rgba(255,255,255,0.25)">0</span></td>
+          <td class="progress-col"><div class="progress-bar-bg"><div class="progress-bar-fill" style="width:0%"></div></div></td>
+        </tr>
+        <tr class="no-meta">
+          <td><span class="rank rank-other">—</span></td>
+          <td>Cortes Rojas Sebastian Camilo</td>
+          <td style="text-align:center"><span class="clients-count" style="color:rgba(255,255,255,0.25)">0</span></td>
+          <td class="progress-col"><div class="progress-bar-bg"><div class="progress-bar-fill" style="width:0%"></div></div></td>
+        </tr>
+        <tr class="no-meta">
+          <td><span class="rank rank-other">—</span></td>
+          <td>Daniel Forero Yaneth</td>
+          <td style="text-align:center"><span class="clients-count" style="color:rgba(255,255,255,0.25)">0</span></td>
+          <td class="progress-col"><div class="progress-bar-bg"><div class="progress-bar-fill" style="width:0%"></div></div></td>
+        </tr>
+        <tr class="no-meta">
+          <td><span class="rank rank-other">—</span></td>
+          <td>Diaz Hurtado Rosa Maria</td>
+          <td style="text-align:center"><span class="clients-count" style="color:rgba(255,255,255,0.25)">0</span></td>
+          <td class="progress-col"><div class="progress-bar-bg"><div class="progress-bar-fill" style="width:0%"></div></div></td>
+        </tr>
+        <tr class="no-meta">
+          <td><span class="rank rank-other">—</span></td>
+          <td>Diaz Mendoza Wilmar Rafael</td>
+          <td style="text-align:center"><span class="clients-count" style="color:rgba(255,255,255,0.25)">0</span></td>
+          <td class="progress-col"><div class="progress-bar-bg"><div class="progress-bar-fill" style="width:0%"></div></div></td>
+        </tr>
+        <tr class="no-meta">
+          <td><span class="rank rank-other">—</span></td>
+          <td>Fernandez Arbelaez Cristian Alejandro</td>
+          <td style="text-align:center"><span class="clients-count" style="color:rgba(255,255,255,0.25)">0</span></td>
+          <td class="progress-col"><div class="progress-bar-bg"><div class="progress-bar-fill" style="width:0%"></div></div></td>
+        </tr>
+        <tr class="no-meta">
+          <td><span class="rank rank-other">—</span></td>
+          <td>Forero Palma Maria Valentina</td>
+          <td style="text-align:center"><span class="clients-count" style="color:rgba(255,255,255,0.25)">0</span></td>
+          <td class="progress-col"><div class="progress-bar-bg"><div class="progress-bar-fill" style="width:0%"></div></div></td>
+        </tr>
+        <tr class="no-meta">
+          <td><span class="rank rank-other">—</span></td>
+          <td>Galeano Monsalve Cristhian</td>
+          <td style="text-align:center"><span class="clients-count" style="color:rgba(255,255,255,0.25)">0</span></td>
+          <td class="progress-col"><div class="progress-bar-bg"><div class="progress-bar-fill" style="width:0%"></div></div></td>
+        </tr>
+        <tr class="no-meta">
+          <td><span class="rank rank-other">—</span></td>
+          <td>Garcia Bejarano Jorge Andres</td>
+          <td style="text-align:center"><span class="clients-count" style="color:rgba(255,255,255,0.25)">0</span></td>
+          <td class="progress-col"><div class="progress-bar-bg"><div class="progress-bar-fill" style="width:0%"></div></div></td>
+        </tr>
+        <tr class="no-meta">
+          <td><span class="rank rank-other">—</span></td>
+          <td>Garcia Jaimes Carol</td>
+          <td style="text-align:center"><span class="clients-count" style="color:rgba(255,255,255,0.25)">0</span></td>
+          <td class="progress-col"><div class="progress-bar-bg"><div class="progress-bar-fill" style="width:0%"></div></div></td>
+        </tr>
+        <tr class="no-meta">
+          <td><span class="rank rank-other">—</span></td>
+          <td>Huerfano Taborda Juan Pablo</td>
+          <td style="text-align:center"><span class="clients-count" style="color:rgba(255,255,255,0.25)">0</span></td>
+          <td class="progress-col"><div class="progress-bar-bg"><div class="progress-bar-fill" style="width:0%"></div></div></td>
+        </tr>
+        <tr class="no-meta">
+          <td><span class="rank rank-other">—</span></td>
+          <td>Martinez Quintero Daniel</td>
+          <td style="text-align:center"><span class="clients-count" style="color:rgba(255,255,255,0.25)">0</span></td>
+          <td class="progress-col"><div class="progress-bar-bg"><div class="progress-bar-fill" style="width:0%"></div></div></td>
+        </tr>
+        <tr class="no-meta">
+          <td><span class="rank rank-other">—</span></td>
+          <td>Martinez Reyes Maria Ana Elsa</td>
+          <td style="text-align:center"><span class="clients-count" style="color:rgba(255,255,255,0.25)">0</span></td>
+          <td class="progress-col"><div class="progress-bar-bg"><div class="progress-bar-fill" style="width:0%"></div></div></td>
+        </tr>
+        <tr class="no-meta">
+          <td><span class="rank rank-other">—</span></td>
+          <td>Muñoz Espinosa Santiago</td>
+          <td style="text-align:center"><span class="clients-count" style="color:rgba(255,255,255,0.25)">0</span></td>
+          <td class="progress-col"><div class="progress-bar-bg"><div class="progress-bar-fill" style="width:0%"></div></div></td>
+        </tr>
+        <tr class="no-meta">
+          <td><span class="rank rank-other">—</span></td>
+          <td>Niño Gonzalez Sebastian</td>
+          <td style="text-align:center"><span class="clients-count" style="color:rgba(255,255,255,0.25)">0</span></td>
+          <td class="progress-col"><div class="progress-bar-bg"><div class="progress-bar-fill" style="width:0%"></div></div></td>
+        </tr>
+        <tr class="no-meta">
+          <td><span class="rank rank-other">—</span></td>
+          <td>Obando Camacho Henry Fernando</td>
+          <td style="text-align:center"><span class="clients-count" style="color:rgba(255,255,255,0.25)">0</span></td>
+          <td class="progress-col"><div class="progress-bar-bg"><div class="progress-bar-fill" style="width:0%"></div></div></td>
+        </tr>
+        <tr class="no-meta">
+          <td><span class="rank rank-other">—</span></td>
+          <td>Ocampo Villegas Jaime</td>
+          <td style="text-align:center"><span class="clients-count" style="color:rgba(255,255,255,0.25)">0</span></td>
+          <td class="progress-col"><div class="progress-bar-bg"><div class="progress-bar-fill" style="width:0%"></div></div></td>
+        </tr>
+        <tr class="no-meta">
+          <td><span class="rank rank-other">—</span></td>
+          <td>Orozco Amaya Cesar Alberto</td>
+          <td style="text-align:center"><span class="clients-count" style="color:rgba(255,255,255,0.25)">0</span></td>
+          <td class="progress-col"><div class="progress-bar-bg"><div class="progress-bar-fill" style="width:0%"></div></div></td>
+        </tr>
+        <tr class="no-meta">
+          <td><span class="rank rank-other">—</span></td>
+          <td>Orozco Castaño Hernan Dario</td>
+          <td style="text-align:center"><span class="clients-count" style="color:rgba(255,255,255,0.25)">0</span></td>
+          <td class="progress-col"><div class="progress-bar-bg"><div class="progress-bar-fill" style="width:0%"></div></div></td>
+        </tr>
+        <tr class="no-meta">
+          <td><span class="rank rank-other">—</span></td>
+          <td>Parra Sanchez Jose Eduardo</td>
+          <td style="text-align:center"><span class="clients-count" style="color:rgba(255,255,255,0.25)">0</span></td>
+          <td class="progress-col"><div class="progress-bar-bg"><div class="progress-bar-fill" style="width:0%"></div></div></td>
+        </tr>
+        <tr class="no-meta">
+          <td><span class="rank rank-other">—</span></td>
+          <td>Pineda Rodriguez Diego Alejandro</td>
+          <td style="text-align:center"><span class="clients-count" style="color:rgba(255,255,255,0.25)">0</span></td>
+          <td class="progress-col"><div class="progress-bar-bg"><div class="progress-bar-fill" style="width:0%"></div></div></td>
+        </tr>
+        <tr class="no-meta">
+          <td><span class="rank rank-other">—</span></td>
+          <td>Puerto Molina Jose Antonio</td>
+          <td style="text-align:center"><span class="clients-count" style="color:rgba(255,255,255,0.25)">0</span></td>
+          <td class="progress-col"><div class="progress-bar-bg"><div class="progress-bar-fill" style="width:0%"></div></div></td>
+        </tr>
+        <tr class="no-meta">
+          <td><span class="rank rank-other">—</span></td>
+          <td>Quintero Leiton Libardo Andres</td>
+          <td style="text-align:center"><span class="clients-count" style="color:rgba(255,255,255,0.25)">0</span></td>
+          <td class="progress-col"><div class="progress-bar-bg"><div class="progress-bar-fill" style="width:0%"></div></div></td>
+        </tr>
+        <tr class="no-meta">
+          <td><span class="rank rank-other">—</span></td>
+          <td>Regino Mina Angie Viviana</td>
+          <td style="text-align:center"><span class="clients-count" style="color:rgba(255,255,255,0.25)">0</span></td>
+          <td class="progress-col"><div class="progress-bar-bg"><div class="progress-bar-fill" style="width:0%"></div></div></td>
+        </tr>
+        <tr class="no-meta">
+          <td><span class="rank rank-other">—</span></td>
+          <td>Rojas Galvis Joaquin Emilio Tercero</td>
+          <td style="text-align:center"><span class="clients-count" style="color:rgba(255,255,255,0.25)">0</span></td>
+          <td class="progress-col"><div class="progress-bar-bg"><div class="progress-bar-fill" style="width:0%"></div></div></td>
+        </tr>
+        <tr class="no-meta">
+          <td><span class="rank rank-other">—</span></td>
+          <td>Romero Pinzon Carlomario</td>
+          <td style="text-align:center"><span class="clients-count" style="color:rgba(255,255,255,0.25)">0</span></td>
+          <td class="progress-col"><div class="progress-bar-bg"><div class="progress-bar-fill" style="width:0%"></div></div></td>
+        </tr>
+        <tr class="no-meta">
+          <td><span class="rank rank-other">—</span></td>
+          <td>Ruiz Benavidez Adriana Marcela</td>
+          <td style="text-align:center"><span class="clients-count" style="color:rgba(255,255,255,0.25)">0</span></td>
+          <td class="progress-col"><div class="progress-bar-bg"><div class="progress-bar-fill" style="width:0%"></div></div></td>
+        </tr>
+        <tr class="no-meta">
+          <td><span class="rank rank-other">—</span></td>
+          <td>Sarmiento Rojas Diego Armando</td>
+          <td style="text-align:center"><span class="clients-count" style="color:rgba(255,255,255,0.25)">0</span></td>
+          <td class="progress-col"><div class="progress-bar-bg"><div class="progress-bar-fill" style="width:0%"></div></div></td>
+        </tr>
+        <tr class="no-meta">
+          <td><span class="rank rank-other">—</span></td>
+          <td>Segura Luis Enrique</td>
+          <td style="text-align:center"><span class="clients-count" style="color:rgba(255,255,255,0.25)">0</span></td>
+          <td class="progress-col"><div class="progress-bar-bg"><div class="progress-bar-fill" style="width:0%"></div></div></td>
+        </tr>
+        <tr class="no-meta">
+          <td><span class="rank rank-other">—</span></td>
+          <td>Sierra Gutierrez Amanda Milena</td>
+          <td style="text-align:center"><span class="clients-count" style="color:rgba(255,255,255,0.25)">0</span></td>
+          <td class="progress-col"><div class="progress-bar-bg"><div class="progress-bar-fill" style="width:0%"></div></div></td>
+        </tr>
+        <tr class="no-meta">
+          <td><span class="rank rank-other">—</span></td>
+          <td>Uribe Silva Henry</td>
+          <td style="text-align:center"><span class="clients-count" style="color:rgba(255,255,255,0.25)">0</span></td>
+          <td class="progress-col"><div class="progress-bar-bg"><div class="progress-bar-fill" style="width:0%"></div></div></td>
+        </tr>
+        <tr class="no-meta">
+          <td><span class="rank rank-other">—</span></td>
+          <td>Valencia Becerra David Alejandro</td>
+          <td style="text-align:center"><span class="clients-count" style="color:rgba(255,255,255,0.25)">0</span></td>
+          <td class="progress-col"><div class="progress-bar-bg"><div class="progress-bar-fill" style="width:0%"></div></div></td>
+        </tr>
+        <tr class="no-meta">
+          <td><span class="rank rank-other">—</span></td>
+          <td>Vargas Molano Diana Paola</td>
+          <td style="text-align:center"><span class="clients-count" style="color:rgba(255,255,255,0.25)">0</span></td>
+          <td class="progress-col"><div class="progress-bar-bg"><div class="progress-bar-fill" style="width:0%"></div></div></td>
+        </tr>
+
+
+      </tbody>
+    </table>
+
+    <!-- OBJECTIVE -->
+    <div class="objective-bar">
+      <div>
+        <div class="obj-label">🎯 Objetivo Mínimo</div>
+        <div class="obj-value">20 Clientes</div>
+        <div class="obj-subtext">por asesor para acceder al incentivo</div>
+      </div>
+      <div class="obj-divider"></div>
+      <div>
+        <div class="obj-label">💰 Premio por cliente</div>
+        <div class="obj-value">$5.000</div>
+        <div class="obj-subtext">cliente nuevo autenticado con pedido</div>
+      </div>
+      <div class="obj-divider"></div>
+      <div>
+        <div class="obj-label">🏆 Meta Alcanzada</div>
+        <div class="obj-value" style="color:#00f5a0">3 Asesores</div>
+        <div class="obj-subtext">han alcanzado el objetivo</div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- FOOTER -->
+  <div class="footer">
+    <div class="footer-brand">SWISS<span>CLUB</span></div>
+    <div class="footer-validity">
+      <strong>Vigencia del incentivo</strong><br>
+      Periodo original: 25 mar — 06 abr de 2026<br>
+      <strong style="color:#ffd60a">⚡ Extendido hasta finales de abril de 2026</strong><br>
+      Aplican términos y condiciones
+    </div>
+  </div>
+
+</div>
+</body>
+</html>
